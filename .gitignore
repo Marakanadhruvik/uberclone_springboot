@@ -1,0 +1,26 @@
+.gradle/
+**/.gradle/
+build/
+**/build/
+bin/
+**/bin/
+out/
+**/out/
+target/
+**/target/
+.idea/
+**/.idea/
+.vscode/
+**/.vscode/
+**/.jpb/
+*.iml
+*.class
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+**/repository/
+.github/modernize/
+**/.github/java-upgrade/
+/UberProject---Location-Service/driver locations

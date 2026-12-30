@@ -1,0 +1,94 @@
+## Application Name
+#spring.application.name=UberSocketServer
+#
+## Server Port
+#server.port=8080
+#
+## Kafka Configuration
+#spring.kafka.bootstrap-servers=localhost:9092
+#
+## Producer
+#spring.kafka.producer.key-serializer=org.apache.kafka.common.serialization.StringSerializer
+#spring.kafka.producer.value-serializer=org.apache.kafka.common.serialization.StringSerializer
+#
+## Consumer
+#spring.kafka.consumer.key-deserializer=org.apache.kafka.common.serialization.StringDeserializer
+#spring.kafka.consumer.value-deserializer=org.apache.kafka.common.serialization.StringDeserializer
+#spring.kafka.consumer.group-id=sample-group
+#spring.kafka.consumer.auto-offset-reset=earliest
+#
+## JPA
+#spring.jpa.hibernate.ddl-auto=update
+#
+## Eureka Client
+#eureka.client.service-url.defaultZone=http://localhost:8761/eureka
+
+# Eureka Instance
+#eureka.instance.prefer-ip-address=true
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: UberSocketServer
+
+#  datasource:
+#    url: JDBC:mysql://localhost:3306/ubersocketdb?useSSL=false&serverTimezone=UTC
+#    username: root
+#    password: your_password
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  Kafka:
+    bootstrap-servers: localhost:9092
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+
+    consumer:
+      group-id: sample-group
+      auto-offset-reset: earliest
+      enable-auto-commit: true
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    register-with-eureka: true
+    fetch-registry: true
+
+#  instance:
+#    prefer-ip-address: true
+#    instance-id: ${spring.application.name}:${server.port}
+#    lease-renewal-interval-in-seconds: 10
+#    lease-expiration-duration-in-seconds: 30
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    org.springframework: INFO
+    org.apache.kafka: WARN
+    com.netflix.eureka: WARN
+    com.netflix.discovery: WARN
